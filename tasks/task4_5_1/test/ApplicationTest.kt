@@ -20,5 +20,21 @@ class ApplicationTest : FreeSpec({
         }
     }
 
-    // Add more tests here
+    "Path /hello/{name} yields 'Hello {name}! greeting" {
+        testApplication {
+            configure()
+            val response = client.get("/hello/Joe")
+            response.status shouldBe HttpStatusCode.OK
+            response.headers["Content-Type"]?.shouldContain("text/plain")
+            response.bodyAsText() shouldBe "Hello Joe!"
+        }
+    }
+
+    "Path /hello/ yields 404 not found response" {
+        testApplication {
+        configure()
+        val response = client.get("/hello/")
+        response.status shouldBe HttpStatusCode.NotFound
+    }
+    }
 })
